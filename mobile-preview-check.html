@@ -11,7 +11,11 @@
 </style>
 </head>
 <body>
-  <div class="phone"><iframe src="./index.html?v=390" title="mobile preview 390"></iframe></div>
-  <div class="phone small"><iframe src="./index.html?v=360" title="mobile preview 360"></iframe></div>
+  <div class="phone"><iframe title="mobile preview 390"></iframe></div>
+  <div class="phone small"><iframe title="mobile preview 360"></iframe></div>
+<script>
+  const t = Date.now();
+  document.querySelectorAll('iframe').forEach((f, i) => { f.src = './index.html?nocache=' + t + '-' + i; });
+</script>
 </body>
 </html>
