@@ -204,7 +204,7 @@
   }
 
   .card-slot {
-    aspect-ratio: 2 / 3.25;
+    aspect-ratio: 2 / 3;
     cursor: pointer;
     position: relative;
   }
@@ -243,28 +243,55 @@
   }
 
   .card-back {
-    background: linear-gradient(155deg, #433170 0%, #2b204d 100%);
-    padding: 10px;
+    background: #1a1330 url("assets/card-back.jpg") center / 100% 100% no-repeat;
+    padding: 0;
+    border-color: rgba(228, 193, 111, 0.5);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 0 30px rgba(10, 6, 24, 0.45);
+  }
+
+  .card-back::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 26%, rgba(243, 215, 148, 0.10), transparent 62%);
+    pointer-events: none;
   }
 
   .card-back-frame {
-    width: 100%;
-    height: 100%;
-    border: 1px solid rgba(243, 215, 148, 0.52);
-    border-radius: 9px;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 0;
+    background: none;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    background: radial-gradient(circle at 50% 45%, rgba(233, 163, 188, 0.18), rgba(168, 124, 245, 0.12) 55%, transparent 78%);
+    padding-bottom: 5%;
   }
 
   .card-num {
+    display: grid;
+    place-items: center;
+    width: 34%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
     font-family: 'Hahmlet', serif;
-    font-size: 13px;
-    color: var(--gold);
-    letter-spacing: 0.14em;
+    font-size: clamp(12px, 3.5vw, 19px);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-indent: 0.06em;
+    line-height: 1;
+    color: #f7e6b6;
+    background: radial-gradient(circle at 50% 34%, rgba(96, 68, 142, 0.62) 0%, rgba(31, 21, 56, 0.94) 74%);
+    border: 1px solid rgba(228, 193, 111, 0.8);
+    box-shadow:
+      0 0 0 2px rgba(26, 18, 48, 0.62),
+      0 0 0 3px rgba(228, 193, 111, 0.32),
+      inset 0 0 10px rgba(243, 215, 148, 0.22),
+      0 0 14px rgba(243, 215, 148, 0.18);
+    text-shadow: 0 0 10px rgba(243, 215, 148, 0.55);
   }
 
   .card-front {
@@ -963,10 +990,6 @@ function renderCards() {
       <div class="card-inner">
         <div class="card-face card-back">
           <div class="card-back-frame">
-            <svg viewBox="0 0 60 60" width="38" height="38" fill="none" stroke="#e4c16f" stroke-width="1.5">
-              <circle cx="30" cy="30" r="18" opacity="0.6"/>
-              <path d="M30 14l3 13 13 3-13 3-3 13-3-13-13-3 13-3z"/>
-            </svg>
             <span class="card-num">0${idx + 1}</span>
           </div>
         </div>
