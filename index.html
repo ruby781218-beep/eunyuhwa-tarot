@@ -521,6 +521,121 @@
     color: var(--plum);
     text-decoration: none;
   }
+
+  /* 카카오톡 채널 친구 추가 배너 */
+  .kakao-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FEE500 0%, #FFEE7A 48%, #FEE500 100%);
+    color: #3C1E1E;
+    text-decoration: none;
+    padding: 14px 16px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 8px 24px rgba(254, 229, 0, 0.24);
+    margin: 0 0 18px;
+    animation: kakaoGlow 3.4s ease-in-out infinite;
+  }
+
+  .kakao-banner::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: -55%;
+    width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transform: skewX(-18deg);
+    animation: kakaoShine 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes kakaoGlow {
+    0%, 100% { box-shadow: 0 6px 18px rgba(254, 229, 0, 0.2); }
+    50% { box-shadow: 0 12px 30px rgba(254, 229, 0, 0.46); }
+  }
+
+  @keyframes kakaoShine {
+    0%, 55% { left: -55%; }
+    100% { left: 125%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kakao-banner, .kakao-banner::after { animation: none; }
+  }
+
+  .kakao-bubble {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #FEE500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 0 2px rgba(60, 30, 30, 0.16);
+  }
+
+  .kakao-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: block;
+    text-align: left;
+  }
+
+  .kakao-title {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #3C1E1E;
+    letter-spacing: -0.01em;
+  }
+
+  .kakao-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: rgba(60, 30, 30, 0.76);
+  }
+
+  .kakao-cta {
+    flex: 0 0 auto;
+    background: #3C1E1E;
+    color: #FEE500;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .kakao-banner:active { transform: scale(0.985); }
+
+  /* 결과 화면 안의 compact 배너 */
+  .kakao-banner.compact {
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    margin: 14px 0 0;
+  }
+
+  .kakao-banner.compact .kakao-bubble { width: 32px; height: 32px; }
+  .kakao-banner.compact .kakao-title { font-size: 13.5px; }
+  .kakao-banner.compact .kakao-sub { font-size: 11px; }
+  .kakao-banner.compact .kakao-cta { font-size: 11px; padding: 6px 9px; }
+
+  @media (max-width: 380px) {
+    .kakao-banner { gap: 10px; padding: 12px 13px; }
+    .kakao-bubble { width: 34px; height: 34px; }
+    .kakao-title { font-size: 13.5px; }
+    .kakao-cta { font-size: 11px; padding: 6px 9px; }
+  }
 </style>
 </head>
 <body>
@@ -533,6 +648,17 @@
     <h1>오늘의 타로 &amp; 한 줄 운세</h1>
     <p class="subtitle">마음을 가라앉히고 지금 가장 끌리는 카드 한 장을 눌러 보세요</p>
   </header>
+
+  <a class="kakao-banner" href="https://pf.kakao.com/_wTnWX" target="_blank" rel="noopener" aria-label="은유화 카카오톡 채널 친구 추가하기">
+    <span class="kakao-bubble" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path fill="#3C1E1E" d="M12 3.2c-5.32 0-9.63 3.35-9.63 7.48 0 2.63 1.75 4.95 4.38 6.3-.19.71-.7 2.5-.8 2.89-.13.5.18.49.38.36.15-.1 2.47-1.67 3.47-2.35.72.11 1.46.16 2.2.16 5.32 0 9.63-3.35 9.63-7.48S17.32 3.2 12 3.2z"/></svg>
+    </span>
+    <span class="kakao-text">
+      <span class="kakao-title">은유화 카톡 친구하고 1:1 상담 혜택 받기</span>
+      <span class="kakao-sub">채널 추가하면 새 소식과 상담 안내를 가장 먼저 받아요 🌸</span>
+    </span>
+    <span class="kakao-cta">친구 추가 →</span>
+  </a>
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="tarot" role="tab" aria-selected="true">🔮 타로 카드 뽑기</button>
@@ -559,6 +685,16 @@
       <div class="btn-row">
         <button class="btn-secondary" id="reset-btn">🔄 카드 섞어서 다시 뽑기</button>
       </div>
+      <a class="kakao-banner compact" href="https://pf.kakao.com/_wTnWX" target="_blank" rel="noopener" aria-label="은유화 카카오톡 채널 친구 추가하기">
+        <span class="kakao-bubble" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19"><path fill="#3C1E1E" d="M12 3.2c-5.32 0-9.63 3.35-9.63 7.48 0 2.63 1.75 4.95 4.38 6.3-.19.71-.7 2.5-.8 2.89-.13.5.18.49.38.36.15-.1 2.47-1.67 3.47-2.35.72.11 1.46.16 2.2.16 5.32 0 9.63-3.35 9.63-7.48S17.32 3.2 12 3.2z"/></svg>
+        </span>
+        <span class="kakao-text">
+          <span class="kakao-title">이 리딩, 더 깊이 궁금하다면</span>
+          <span class="kakao-sub">카톡 친구 추가하고 은유화와 1:1로 이야기해요</span>
+        </span>
+        <span class="kakao-cta">친구 추가 →</span>
+      </a>
     </div>
   </section>
 
@@ -603,7 +739,7 @@
     </div>
     <a class="cta-btn" href="https://pf.kakao.com/_wTnWX/chat">💬 은유화 카카오톡 1:1 상담하기</a>
     <div class="sub-links">
-      스레드 <a href="https://www.threads.com/@silver.yu2137">@silver.yu2137</a> · 매일 사주 &amp; 타로 이야기
+      카톡 채널 <a href="https://pf.kakao.com/_wTnWX" target="_blank" rel="noopener">은유화 친구 추가</a> · 스레드 <a href="https://www.threads.com/@silver.yu2137">@silver.yu2137</a> · 매일 사주 &amp; 타로 이야기
     </div>
   </div>
 </div>
